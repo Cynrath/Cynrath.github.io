@@ -1,6 +1,6 @@
 # AgentContextKit
 
-> AgentContextKit (ACKit) 0.5.5 is an offline-first deterministic toolkit for turning repositories into agent-ready working environments.
+> AgentContextKit (ACKit) 0.6.1 is an offline-first deterministic toolkit for turning repositories into agent-ready working environments.
 
 ## Documentation
 
@@ -37,7 +37,8 @@
 - [AGENTS.md Validator](https://cynrath.github.io/agent-context-kit/agents-md-validator/): Validate AGENTS.md and CLAUDE.md instructions; find conflicts, duplicates and scope problems.
 - [AI Agent Readiness](https://cynrath.github.io/agent-context-kit/ai-agent-readiness/): Score any repository 0–100 for AI coding-agent readiness with explainable deductions.
 - [Context Optimization](https://cynrath.github.io/agent-context-kit/context-optimization/): Cut wasted agent context: duplicates, oversized files and low-value includes.
-- [MCP Repository Tools](https://cynrath.github.io/agent-context-kit/mcp-repository-tools/): Expose repository context to coding agents over local MCP stdio — read-only.
+- [Docs7](https://cynrath.github.io/agent-context-kit/docs/): Open the canonical ACKit documentation on Docs7.
+- [MCP Repository Tools](https://cynrath.github.io/agent-context-kit/mcp-repository-tools/): Local MCP repository inspection, opt-in managed tools and connected sessions for coding agents.
 
 ## Source and package
 

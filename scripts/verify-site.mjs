@@ -28,6 +28,7 @@ const ALLOWED_CONTROLS = new Set([0x09, 0x0a, 0x0d]); // TAB LF CR
 const VERSION_PATTERN = /(?<![\d.])(\d+\.\d+\.\d+)(?![\d.])/g;
 const STALE_PATTERN = /next release|NOT in published/i;
 const SITE = "https://cynrath.github.io";
+const DOCS7 = "https://cynrath-agent-context-kit.docs7.io/";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const siteRoot = path.resolve(__dirname, "..");
@@ -194,7 +195,16 @@ async function main() {
     }
   }
 
-  // 6. Sitemap ACKit URLs resolve and cover exactly the generated pages.
+  // 6. Check the canonical redirect and sitemap coverage for indexable pages.
+  const redirectPage = path.join(docsRoot, "docs", "index.html");
+  const redirectHtml = await fsp.readFile(redirectPage, "utf8").catch(() => "");
+  for (const marker of [
+    `<meta http-equiv="refresh" content="0; url=${DOCS7}">`,
+    `<link rel="canonical" href="${DOCS7}">`,
+    `<a href="${DOCS7}">Continue to ACKit documentation on Docs7</a>`,
+  ]) {
+    if (!redirectHtml.includes(marker)) fail("Docs7 redirect is missing its destination or fallback");
+  }
   const sitemapFile = path.join(siteRoot, "sitemap.xml");
   const sitemapRaw = await fsp.readFile(sitemapFile, "utf8").catch(() => null);
   if (sitemapRaw === null) {
@@ -214,6 +224,10 @@ async function main() {
       }
     }
     for (const page of pages) {
+      if (page === redirectPage) {
+        if (covered.has(page)) fail("Docs7 redirect must stay outside the sitemap");
+        continue;
+      }
       if (!covered.has(page)) fail(`generated page missing from sitemap: ${posix(page)}`);
     }
   }
@@ -325,6 +339,7 @@ async function main() {
       if (!text.includes(marker)) fail(`${posix(absolute)}: missing marker ${marker}`);
     }
   }
+  await requireMarker("mcp/index.html", ["22 read-only tools", "46 tools", "Desktop approval broker", "optional secure tunnel"]);
   await requireMarker("cli/index.html", ["ackit status", "checkpoint import"]);
   await requireMarker("verification/index.html", [
     "verification-bundle.v2",
@@ -514,9 +529,12 @@ async function main() {
       fail("SEO: sitemap contains malformed or unsupported XML entries");
     }
     const found = new Set();
+    // Docs7 redirect stays outside the indexable sitemap; its destination and
+    // fallback are covered by the dedicated redirect assertions above.
+    const indexablePages = [...pages, ...bridgePages].filter((page) => page !== redirectPage);
     const expected = new Set([
       SITE + "/",
-      ...[...pages, ...bridgePages].map((page) => SITE + "/" + posix(page).replace(/index\.html$/, "")),
+      ...indexablePages.map((page) => SITE + "/" + posix(page).replace(/index\.html$/, "")),
     ]);
     for (const [, loc, lastmod] of entries) {
       if (found.has(loc)) fail("SEO: duplicate sitemap URL " + loc);
@@ -537,7 +555,7 @@ async function main() {
     for (const loc of expected) {
       if (!found.has(loc)) fail("SEO: published HTML page missing from sitemap " + loc);
     }
-    for (const page of [path.join(siteRoot, "index.html"), ...pages, ...bridgePages]) {
+    for (const page of [path.join(siteRoot, "index.html"), ...indexablePages]) {
       const html = await fsp.readFile(page, "utf8");
       const canonical = html.match(/<link rel="canonical" href="([^"]+)"\s*\/?>/);
       const expectedCanonical = page === path.join(siteRoot, "index.html")
