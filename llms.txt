@@ -7,7 +7,8 @@ Use the ACKit documentation for exact command behavior and the GitHub repositori
 ## Primary pages
 
 - [Cynrath](https://cynrath.github.io/): Developer profile, selected repositories, stack, engineering principles, GitHub profile summary, and ACKit overview.
-- [AgentContextKit Documentation](https://cynrath.github.io/agent-context-kit/): Documentation hub for ACKit 0.5.5.
+- [AgentContextKit Documentation](https://cynrath.github.io/agent-context-kit/): Documentation hub for ACKit 0.6.1.
+- [ACKit Docs7](https://cynrath-agent-context-kit.docs7.io/): Canonical documentation and agent-readable guides.
 - [ACKit Getting Started](https://cynrath.github.io/agent-context-kit/getting-started/): Installation and first repository checks.
 - [ACKit CLI Reference](https://cynrath.github.io/agent-context-kit/cli/): Commands, options and exit behavior.
 - [ACKit Readiness](https://cynrath.github.io/agent-context-kit/readiness/): Explainable readiness scoring and gates.
