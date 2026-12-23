@@ -35,8 +35,8 @@ const DOCS7 = "https://cynrath-agent-context-kit.docs7.io/agent-context-kit/";
 const BRIDGE_DOCS7 = "https://cynrath-agent-context-kit.docs7.io/agent-context-kit/guides/spec-kit-bridge";
 const ASK_SITE_KEY = "ask_f9102797bdf4b550932bf2a6";
 const ASK_ENDPOINT = `https://context7.com/api/v2/ask?siteKey=${ASK_SITE_KEY}`;
+const EMBED_ROOT = `${SITE}/agent-context-kit/`;
 const LOCAL_DOC_HOSTS = [
-  "cynrath.github.io/agent-context-kit",
   "cynrath.github.io/ackit-spec-kit-bridge",
 ];
 
@@ -160,7 +160,7 @@ function scanControls(text) {
 }
 
 async function main() {
-  // 1. Root page: Docs7 canonical links, no local documentation links, version claims.
+  // 1. Root page: same-domain embed links, no external Docs7 navigation, version claims.
   const rootIndexPath = path.join(siteRoot, "index.html");
   const rootHtml = await fsp.readFile(rootIndexPath, "utf8").catch(() => null);
   let ackitVersion;
@@ -168,10 +168,10 @@ async function main() {
   if (rootHtml === null) {
     fail("root index.html is missing");
   } else {
-    if (!rootHtml.includes(DOCS7)) fail("root index.html does not link the Docs7 ACKit documentation");
-    if (!rootHtml.includes(BRIDGE_DOCS7)) fail("root index.html does not link the Docs7 bridge guide");
-    if (!rootHtml.includes(`"url":"${DOCS7}"`)) fail("root JSON-LD AgentContextKit url is not the Docs7 root");
-    if (!rootHtml.includes(`"url":"${BRIDGE_DOCS7}"`)) fail("root JSON-LD bridge url is not the Docs7 bridge guide");
+    if (!rootHtml.includes('href="/agent-context-kit/"')) fail("root index.html does not link the /agent-context-kit/ embed page");
+    if (rootHtml.includes('href="https://cynrath-agent-context-kit.docs7.io')) fail("root index.html links externally to Docs7; docs navigation must stay on cynrath.github.io via embed pages");
+    if (!rootHtml.includes(`"url":"${EMBED_ROOT}"`)) fail("root JSON-LD AgentContextKit url is not the /agent-context-kit/ embed page");
+    if (!rootHtml.includes('"url":"https://cynrath-agent-context-kit.docs7.io/guides/spec-kit-bridge"')) fail("root JSON-LD bridge url is not the Docs7 bridge guide");
     if (!rootHtml.includes("https://github.com/Cynrath/ackit-spec-kit-bridge")) {
       fail("root index.html does not link to the bridge GitHub repo");
     }
@@ -235,29 +235,42 @@ async function main() {
 
   // 2. No local documentation trees or generators remain (no legacy).
   // Sole exception: agent-context-kit/index.html, a single full-viewport
-  // iframe embed of the Docs7 origin (GitHub Pages cannot reverse-proxy).
+  // iframe embed of the Docs7 origin root (GitHub Pages cannot reverse-proxy).
   if (await existsAny(path.join(siteRoot, "ackit-spec-kit-bridge"))) {
     fail("ackit-spec-kit-bridge/ must not exist: documentation is canonical on Docs7, not hosted in this repo");
   }
-  const embedPath = path.join(siteRoot, "agent-context-kit", "index.html");
+  const EXPECTED_EMBEDS = new Map([
+    ["", "https://cynrath-agent-context-kit.docs7.io/"],
+  ]);
   const ackitHtml = await collectFiles(path.join(siteRoot, "agent-context-kit"), new Set([".html"])).catch(() => []);
+  const foundEmbeds = new Map();
   for (const page of ackitHtml) {
-    if (page !== embedPath) {
-      fail(`local documentation page returned: ${posix(page)}; only the agent-context-kit/index.html Docs7 embed page is allowed`);
+    const rel = posix(page)
+      .replace(/^agent-context-kit\//, "")
+      .replace(/\/index\.html$/, "")
+      .replace(/^index\.html$/, "");
+    foundEmbeds.set(rel, page);
+    if (!EXPECTED_EMBEDS.has(rel)) {
+      fail(`unexpected page under agent-context-kit/: ${posix(page)}; only the single Docs7 embed page is allowed`);
     }
   }
-  const embedHtml = await fsp.readFile(embedPath, "utf8").catch(() => null);
-  if (embedHtml === null) {
-    fail("agent-context-kit/index.html Docs7 embed page is missing");
-  } else {
-    if (!/<iframe[\s>]/.test(embedHtml)) fail("agent-context-kit/index.html has no iframe embed");
-    if (!embedHtml.includes(`src="${DOCS7}"`)) fail("agent-context-kit/index.html embed does not point at the Docs7 origin root");
-    if (!embedHtml.includes('src="https://context7.com/widget.js"')) fail("agent-context-kit/index.html does not load the Context7 chat widget");
-    if (!embedHtml.includes(`<meta name="context7-site-verification" content="${ASK_SITE_KEY}">`)) fail("agent-context-kit/index.html is missing the Context7 Ask verification meta tag");
-    if (!embedHtml.includes('data-context7-ask="true"')) fail("agent-context-kit/index.html is missing the hidden Context7 Ask search note");
-    if (!embedHtml.includes('data-library="/cynrath/agent-context-kit"')) fail("agent-context-kit/index.html Context7 widget does not target the ACKit library");
+  for (const [rel, originUrl] of EXPECTED_EMBEDS) {
+    const page = foundEmbeds.get(rel);
+    const label = `agent-context-kit/${rel ? `${rel}/` : ""}index.html`;
+    if (page === undefined) {
+      fail(`${label} Docs7 embed page is missing`);
+      continue;
+    }
+    const embedHtml = await fsp.readFile(page, "utf8");
+    if (!/<iframe[\s>]/.test(embedHtml)) fail(`${label} has no iframe embed`);
+    if (!embedHtml.includes(`src="${originUrl}"`)) fail(`${label} embed does not point at ${originUrl}`);
+    if (!embedHtml.includes(`<link rel="canonical" href="${originUrl}">`)) fail(`${label} does not canonicalize to the Docs7 origin`);
+    if (!embedHtml.includes('src="https://context7.com/widget.js"')) fail(`${label} does not load the Context7 chat widget`);
+    if (!embedHtml.includes(`<meta name="context7-site-verification" content="${ASK_SITE_KEY}">`)) fail(`${label} is missing the Context7 Ask verification meta tag`);
+    if (!embedHtml.includes('data-context7-ask="true"')) fail(`${label} is missing the hidden Context7 Ask search note`);
+    if (!embedHtml.includes('data-library="/cynrath/agent-context-kit"')) fail(`${label} Context7 widget does not target the ACKit library`);
     if (!/name="robots"\s+content="[^"]*noindex/i.test(embedHtml)) {
-      fail("agent-context-kit/index.html embed must be noindex (the Docs7 origin is canonical)");
+      fail(`${label} embed must be noindex (the Docs7 origin is canonical)`);
     }
   }
   for (const script of ["sync-ackit-docs.mjs", "sync-ackit-spec-kit-bridge-docs.mjs"]) {
