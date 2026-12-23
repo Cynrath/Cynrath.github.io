@@ -84,4 +84,4 @@ numbers, supported minima, design assets and canonical URLs intact.
   (`node scripts/verify-site.mjs` + `git diff --check`); direct `main` pushes
   are no longer the normal workflow.
 - Release flow: push a branch, open a PR,
-  wait for `docs-integrity`, then merge with linear history.
+  wait for `docs-integrity`, then merge with linear history and delete the branch afterwards (locally and remotely); never leave side branches behind. See `AGENTS.md`.

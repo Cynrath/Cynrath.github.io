@@ -9,6 +9,8 @@ createdAt: "2026-11-19"
 completedAt: 2026-11-19
 ---
 
+> Superseded update: the generated documentation trees and both generator scripts described in this record were later removed from this repository (see `docs/tasks/P003-remove-local-documentation-docs7.md` and `AGENTS.md`). ACKit/bridge documentation is now canonical on Docs7. This archive is kept as historical record only.
+
 
 ## Purpose
 
