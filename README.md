@@ -62,14 +62,13 @@ documentation is canonical on Docs7
 guide); source and releases live in the product repositories. This
 repository is only the landing page plus `scripts/verify-site.mjs`, which
 guards link, version and sitemap integrity for the pages that remain. The
-root page and the embed pages also load the Context7 chat widget (library
+root page and the embed page also load the Context7 chat widget (library
 `/cynrath/agent-context-kit`) so readers can ask about ACKit without leaving
-the landing page. The pages under `/agent-context-kit/` are full-viewport
-iframe embeds of the Docs7 origin, mirroring exactly the Docs7 paths linked
-from the homepage (each canonicalizes to its origin); GitHub Pages cannot
-reverse-proxy a path prefix, so other subpaths still return 404. Homepage
-documentation links stay on cynrath.github.io embed pages instead of
-leaving for docs7.io.
+the landing page. `/agent-context-kit/` is a single full-viewport iframe
+embed of the Docs7 origin root (GitHub Pages cannot reverse-proxy a path
+prefix); in-frame sidebar navigation stays on that URL and other
+subpaths return 404. Homepage documentation links stay on
+cynrath.github.io instead of leaving for docs7.io.
 
 ```bash
 node scripts/verify-site.mjs

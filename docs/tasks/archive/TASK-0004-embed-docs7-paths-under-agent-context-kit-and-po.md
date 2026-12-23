@@ -59,3 +59,5 @@ Focused commit revert.
 ## Completion notes
 
 Local evidence before PR: 8 embed pages generated (root + 7 deep paths), each with canonical origin link, Context7 widget and Ask meta/note; root index hrefs transformed to same-domain embed paths (0 docs7.io hrefs remain), JSON-LD points at embed URLs, humans.txt and 404.html updated. verify-site PASS.
+
+Correction (TASK-0005): the 7 deep embed pages were removed as unnecessary — Docs7 sidebar navigation works inside the single root iframe, and the address bar stays on /agent-context-kit/ during in-frame navigation. The root embed now loads the Docs7 origin root because prefixed origin paths render the Docs7 SPA 404 view in browsers.
