@@ -60,3 +60,5 @@ Focused commit revert.
 ## Completion notes
 
 Local evidence before PR: user clarified simplification applies to the whole index, not just articles. Deleted work/docs-hub/principles sections and footer profile card from index.html, reduced nav to ACKit+GitHub, filtered dead CSS across all stylesheets (site-3/site-4 deleted with link tags), removed principles stepper JS, annotated TASK-0014 as superseded by this task. Hero, badges, ACKit intro/install, ecosystem and minimal footer remain.
+
+Correction (TASK-0016): this whole-index simplification was reverted at the user's request - work, docs-hub, principles and footer profile sections are restored from the pre-TASK-0014 tree. Only the navbar revert stands.
