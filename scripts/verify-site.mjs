@@ -200,6 +200,16 @@ async function main() {
     if (!rootHtml.includes('src="https://img.shields.io/github/stars/Cynrath/agent-context-kit')) {
       fail("root index.html does not show the auto-updating GitHub stars badge");
     }
+    if (!rootHtml.includes('src="https://img.shields.io/npm/d18m/@cynrath/agent-context-kit')) {
+      fail("root index.html does not show the ACKit downloads badge");
+    }
+    if (!rootHtml.includes('src="https://img.shields.io/npm/d18m/@cynrath/ackit-spec-kit-bridge')) {
+      fail("root index.html does not show the bridge downloads badge");
+    }
+    const mainJs = await fsp.readFile(path.join(siteRoot, "assets", "js", "cynrath-main.js"), "utf8").catch(() => "");
+    if (!mainJs.includes("classList.toggle('scrolled'")) {
+      fail("assets/js/cynrath-main.js does not toggle the navbar scrolled state");
+    }
     for (const stale of LOCAL_DOC_HOSTS) {
       if (rootHtml.includes(stale) || rootHtml.includes(`href="/${stale.split("/")[1]}/`)) {
         fail(`root index.html still references local documentation under ${stale}`);
