@@ -28,10 +28,12 @@ source for agent instructions in this repository; `CLAUDE.md`, `GEMINI.md` and
   `https://cynrath-agent-context-kit.docs7.io/agent-context-kit/`
   (bridge guide: `guides/spec-kit-bridge` under that prefix). Do not
   recreate local documentation trees or docs generator scripts.
-- Sole exception: `agent-context-kit/index.html` is a single full-viewport
-  iframe embed of the Docs7 origin. GitHub Pages is static-only and cannot
-  reverse-proxy a path prefix; do not attempt proxy/rewrite configuration
-  for this domain. Embed subpaths return 404.
+- Sole exception: the pages under `agent-context-kit/` are full-viewport
+  iframe embeds of the Docs7 origin, mirroring exactly the Docs7 paths
+  linked from the homepage; each canonicalizes to its Docs7 origin URL.
+  GitHub Pages is static-only and cannot reverse-proxy a path prefix; do
+  not attempt proxy/rewrite configuration for this domain. Other
+  `/agent-context-kit/*` subpaths return 404.
 - The root page and the embed page load the Context7 chat widget
   (`https://context7.com/widget.js`, library `/cynrath/agent-context-kit`).
 - Context7 Ask is installed site-wide: verification meta + hidden search
