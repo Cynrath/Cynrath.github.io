@@ -17,20 +17,6 @@ p{text-wrap:pretty}
 .stat b,.gh-stat b{font-size:var(--text-ui)}
 .docs-command,.principle-point,.gh-handle,.gh-link{font-size:var(--text-caption)}
 .eyebrow{font-size:var(--text-sm)}
-/* de-cardify: editorial hairline rows instead of boxed cards */
-.work-card,.feature,.docs-link,.github-profile{background:transparent;border-color:transparent;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
-.work-card{min-height:0;padding:26px 4px}
-.work-card .card-visual,.work-card .card-index{display:none}
-.work-card::before,.work-card::after,.feature::before,.feature::after,.docs-link::before{display:none}
-.feature-grid{gap:0 40px}
-.feature{min-height:0;padding:24px 4px}
-.feature code{position:static;display:inline-block;margin-top:16px}
-.docs-link{min-height:0;padding:24px 4px 28px}
-.docs-link .path{position:static;display:block;margin-top:14px}
-.docs-primary{background:transparent;border-color:transparent;border-top:1px solid var(--line);border-radius:0;min-height:0}
-.docs-primary::before{display:none}
-.github-profile{padding:2px 0}
-.work-card:hover,.feature:hover,.docs-link:hover{transform:none;background:transparent}
 /* navbar scroll state */
 .topbar{border-bottom:1px solid transparent;transition:height .35s var(--ease-soft),background-color .35s var(--ease-soft),border-color .35s var(--ease-soft)}
 .topbar.scrolled{height:62px;background-color:rgba(5,11,20,.78);border-bottom-color:var(--line);backdrop-filter:blur(14px) saturate(1.25)}
