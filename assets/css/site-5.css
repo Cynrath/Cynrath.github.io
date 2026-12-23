@@ -12,3 +12,8 @@
 
 h1,h2,h3,.card-title,.principle-title{text-wrap:balance}
 p{text-wrap:pretty}
+/* readability floor: shorthand mono/UI text sizes ride the label/caption tokens */
+.brandtag,.stackline,.term-body,.tech-title,.section-kicker,.card-top,.feature-no,.feature code,.docs-primary .docs-label,.docs-link span,.docs-link .path,.step-no,.principle-meta,.gh-version,.footerline{font-size:var(--text-label)}
+.stat b,.gh-stat b{font-size:var(--text-ui)}
+.docs-command,.principle-point,.gh-handle,.gh-link{font-size:var(--text-caption)}
+.eyebrow{font-size:var(--text-sm)}
