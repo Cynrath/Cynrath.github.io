@@ -22,3 +22,4 @@ Remove all locally published product documentation from this repository. The sit
 - `git diff --check` — exit 0.
 - `ackit doctor` — all checks passed.
 - Tracked-tree grep: no local documentation hrefs remain; the stale host strings appear only as guard constants in `scripts/verify-site.mjs`.
+- Follow-up: Context7 chat widget added to the root landing page (library `/cynrath/agent-context-kit`, site violet accent). An iframe embed of Docs7 was considered and rejected: Docs7 already ships Ask AI, and iframe deep-link/refresh behavior is worse than the external Docs7 links.

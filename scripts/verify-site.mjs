@@ -9,7 +9,8 @@
  * remaining surface and fails if local documentation trees return.
  *
  * Checks:
- * - root index.html links Docs7 (ACKit root + bridge guide), carries no
+ * - root index.html links Docs7 (ACKit root + bridge guide), loads the
+ *   Context7 chat widget for the ACKit library, carries no
  *   local documentation links, and its ACKit/bridge version claims agree
  * - root internal links resolve
  * - agent-context-kit/ and ackit-spec-kit-bridge/ trees and both docs
@@ -142,6 +143,12 @@ async function main() {
     if (!rootHtml.includes(`"url":"${BRIDGE_DOCS7}"`)) fail("root JSON-LD bridge url is not the Docs7 bridge guide");
     if (!rootHtml.includes("https://github.com/Cynrath/ackit-spec-kit-bridge")) {
       fail("root index.html does not link to the bridge GitHub repo");
+    }
+    if (!rootHtml.includes('src="https://context7.com/widget.js"')) {
+      fail("root index.html does not load the Context7 chat widget");
+    }
+    if (!rootHtml.includes('data-library="/cynrath/agent-context-kit"')) {
+      fail("root index.html Context7 widget does not target the ACKit library");
     }
     for (const stale of LOCAL_DOC_HOSTS) {
       if (rootHtml.includes(stale) || rootHtml.includes(`href="/${stale.split("/")[1]}/`)) {

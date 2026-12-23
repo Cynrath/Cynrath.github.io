@@ -61,7 +61,10 @@ documentation is canonical on Docs7
 (https://cynrath-agent-context-kit.docs7.io/, including the Spec Kit Bridge
 guide); source and releases live in the product repositories. This
 repository is only the landing page plus `scripts/verify-site.mjs`, which
-guards link, version and sitemap integrity for the pages that remain.
+guards link, version and sitemap integrity for the pages that remain. The
+root page also loads the Context7 chat widget (library
+`/cynrath/agent-context-kit`) so readers can ask about ACKit without leaving
+the landing page.
 
 ```bash
 node scripts/verify-site.mjs
