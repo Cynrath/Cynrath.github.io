@@ -13,8 +13,9 @@
  *   Context7 chat widget for the ACKit library, carries no
  *   local documentation links, and its ACKit/bridge version claims agree
  * - root internal links resolve
- * - agent-context-kit/ and ackit-spec-kit-bridge/ trees and both docs
- *   generator scripts stay absent (no legacy leftovers)
+ * - ackit-spec-kit-bridge/ tree and both docs generator scripts stay
+ *   absent; under agent-context-kit/ only the single Docs7 iframe embed
+ *   page may exist (GitHub Pages cannot reverse-proxy)
  * - llms.txt / llms-full.txt / humans.txt / 404.html carry no stale local
  *   documentation URLs and agree with the root version claims
  * - sitemap.xml contains exactly the root URL; robots.txt advertises it
@@ -64,6 +65,32 @@ async function existsAny(absolute) {
   } catch {
     return false;
   }
+}
+
+async function collectFiles(root, extensions) {
+  const out = [];
+  const queue = [root];
+  while (queue.length > 0) {
+    const dir = queue.pop();
+    let entries;
+    try {
+      entries = await fsp.readdir(dir, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    entries.sort((a, b) => (a.name < b.name ? -1 : 1));
+    for (const entry of entries) {
+      if (entry.isSymbolicLink()) continue;
+      const absolute = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        queue.push(absolute);
+        continue;
+      }
+      if (!entry.isFile()) continue;
+      if (extensions.has(path.extname(entry.name).toLowerCase())) out.push(absolute);
+    }
+  }
+  return out.sort();
 }
 
 function extractRefs(html) {
@@ -194,9 +221,26 @@ async function main() {
   }
 
   // 2. No local documentation trees or generators remain (no legacy).
-  for (const dir of ["agent-context-kit", "ackit-spec-kit-bridge"]) {
-    if (await existsAny(path.join(siteRoot, dir))) {
-      fail(`${dir}/ must not exist: documentation is canonical on Docs7, not hosted in this repo`);
+  // Sole exception: agent-context-kit/index.html, a single full-viewport
+  // iframe embed of the Docs7 origin (GitHub Pages cannot reverse-proxy).
+  if (await existsAny(path.join(siteRoot, "ackit-spec-kit-bridge"))) {
+    fail("ackit-spec-kit-bridge/ must not exist: documentation is canonical on Docs7, not hosted in this repo");
+  }
+  const embedPath = path.join(siteRoot, "agent-context-kit", "index.html");
+  const ackitHtml = await collectFiles(path.join(siteRoot, "agent-context-kit"), new Set([".html"])).catch(() => []);
+  for (const page of ackitHtml) {
+    if (page !== embedPath) {
+      fail(`local documentation page returned: ${posix(page)}; only the agent-context-kit/index.html Docs7 embed page is allowed`);
+    }
+  }
+  const embedHtml = await fsp.readFile(embedPath, "utf8").catch(() => null);
+  if (embedHtml === null) {
+    fail("agent-context-kit/index.html Docs7 embed page is missing");
+  } else {
+    if (!/<iframe[\s>]/.test(embedHtml)) fail("agent-context-kit/index.html has no iframe embed");
+    if (!embedHtml.includes(`src="${DOCS7}"`)) fail("agent-context-kit/index.html embed does not point at the Docs7 origin root");
+    if (!/name="robots"\s+content="[^"]*noindex/i.test(embedHtml)) {
+      fail("agent-context-kit/index.html embed must be noindex (the Docs7 origin is canonical)");
     }
   }
   for (const script of ["sync-ackit-docs.mjs", "sync-ackit-spec-kit-bridge-docs.mjs"]) {
@@ -246,7 +290,7 @@ async function main() {
   }
 
   // 4. No forbidden controls in published text surfaces.
-  for (const name of ["index.html", "404.html", "llms.txt", "llms-full.txt", "humans.txt", "sitemap.xml", "robots.txt"]) {
+  for (const name of ["index.html", "404.html", "llms.txt", "llms-full.txt", "humans.txt", "agent-context-kit/index.html", "sitemap.xml", "robots.txt"]) {
     const file = path.join(siteRoot, name);
     if (!(await existsFile(file))) continue;
     const hits = scanControls(await fsp.readFile(file, "utf8"));
@@ -317,7 +361,7 @@ async function main() {
     return 1;
   }
   process.stdout.write(
-    "docs-integrity: PASS (landing page only; ACKit + bridge docs canonical on Docs7, no local documentation trees)\n",
+    "docs-integrity: PASS (landing page only; ACKit + bridge docs canonical on Docs7, single iframe embed page under agent-context-kit/)\n",
   );
   return 0;
 }

@@ -64,7 +64,10 @@ repository is only the landing page plus `scripts/verify-site.mjs`, which
 guards link, version and sitemap integrity for the pages that remain. The
 root page also loads the Context7 chat widget (library
 `/cynrath/agent-context-kit`) so readers can ask about ACKit without leaving
-the landing page.
+the landing page. `/agent-context-kit/` is a single full-viewport iframe
+embed of the Docs7 origin (GitHub Pages cannot reverse-proxy a path
+prefix); its subpaths still return 404 and the homepage links go directly
+to Docs7.
 
 ```bash
 node scripts/verify-site.mjs
