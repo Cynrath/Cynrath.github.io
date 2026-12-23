@@ -9,7 +9,7 @@ Package: @cynrath/agent-context-kit.
 Runtime: Node.js >=22.
 License: MIT.
 Canonical source: https://github.com/Cynrath/agent-context-kit
-Documentation: https://cynrath-agent-context-kit.docs7.io/
+Documentation: https://cynrath-agent-context-kit.docs7.io/agent-context-kit/
 
 ACKit turns repository context into deterministic local tooling. Core capabilities include:
 
@@ -44,32 +44,32 @@ ackit mcp serve
 
 ## Documentation routes
 
-- https://cynrath-agent-context-kit.docs7.io/
-- https://cynrath-agent-context-kit.docs7.io/guides/getting-started
-- https://cynrath-agent-context-kit.docs7.io/guides/feature-index
-- https://cynrath-agent-context-kit.docs7.io/guides/agent-integration
-- https://cynrath-agent-context-kit.docs7.io/guides/ci
-- https://cynrath-agent-context-kit.docs7.io/guides/demo-trust-flow
-- https://cynrath-agent-context-kit.docs7.io/concepts/agent-skills
-- https://cynrath-agent-context-kit.docs7.io/concepts/checkpoints
-- https://cynrath-agent-context-kit.docs7.io/concepts/context-budget
-- https://cynrath-agent-context-kit.docs7.io/concepts/evidence-verification
-- https://cynrath-agent-context-kit.docs7.io/concepts/instruction-graph
-- https://cynrath-agent-context-kit.docs7.io/concepts/intent
-- https://cynrath-agent-context-kit.docs7.io/concepts/workflows
-- https://cynrath-agent-context-kit.docs7.io/reference/cli
-- https://cynrath-agent-context-kit.docs7.io/reference/config
-- https://cynrath-agent-context-kit.docs7.io/reference/drift
-- https://cynrath-agent-context-kit.docs7.io/reference/exit-codes
-- https://cynrath-agent-context-kit.docs7.io/reference/mcp
-- https://cynrath-agent-context-kit.docs7.io/reference/policy
-- https://cynrath-agent-context-kit.docs7.io/reference/provider-surfaces
-- https://cynrath-agent-context-kit.docs7.io/reference/rules
-- https://cynrath-agent-context-kit.docs7.io/reference/schemas
-- https://cynrath-agent-context-kit.docs7.io/reference/sdk
-- https://cynrath-agent-context-kit.docs7.io/security/SECURITY_MODEL
-- https://cynrath-agent-context-kit.docs7.io/security/THREAT_MODEL
-- https://cynrath-agent-context-kit.docs7.io/benchmarks/public-evidence
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/guides/getting-started
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/guides/feature-index
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/guides/agent-integration
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/guides/ci
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/guides/demo-trust-flow
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/concepts/agent-skills
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/concepts/checkpoints
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/concepts/context-budget
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/concepts/evidence-verification
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/concepts/instruction-graph
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/concepts/intent
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/concepts/workflows
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/reference/cli
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/reference/config
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/reference/drift
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/reference/exit-codes
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/reference/mcp
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/reference/policy
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/reference/provider-surfaces
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/reference/rules
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/reference/schemas
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/reference/sdk
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/security/SECURITY_MODEL
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/security/THREAT_MODEL
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/benchmarks/public-evidence
 
 ## ACKit Spec Kit Bridge
 
@@ -77,7 +77,7 @@ Current documented version: 0.1.2.
 Package: @cynrath/ackit-spec-kit-bridge (CLI `ackit-speckit`).
 Runtime: Node.js >=22. License: MIT.
 Canonical source: https://github.com/Cynrath/ackit-spec-kit-bridge
-Documentation: https://cynrath-agent-context-kit.docs7.io/guides/spec-kit-bridge
+Documentation: https://cynrath-agent-context-kit.docs7.io/agent-context-kit/guides/spec-kit-bridge
 Community integration for ACKit and GitHub Spec Kit — not an official GitHub integration.
 
 The bridge maps Spec Kit intent artifacts into ACKit task state with state-bound
@@ -92,7 +92,7 @@ Key commands: `ackit-speckit sync`, `ackit-speckit status`,
 
 Bridge documentation routes:
 
-- https://cynrath-agent-context-kit.docs7.io/guides/spec-kit-bridge
+- https://cynrath-agent-context-kit.docs7.io/agent-context-kit/guides/spec-kit-bridge
 - https://github.com/Cynrath/ackit-spec-kit-bridge
 
 ## Interpretation guidance

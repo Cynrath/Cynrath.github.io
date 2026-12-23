@@ -5,7 +5,7 @@
  * Read-only, no dependencies, no network. This repository publishes only the
  * landing page: no product documentation is generated or hosted here.
  * ACKit and bridge documentation are canonical on Docs7
- * (https://cynrath-agent-context-kit.docs7.io/), so the verifier guards the
+ * (https://cynrath-agent-context-kit.docs7.io/agent-context-kit/), so the verifier guards the
  * remaining surface and fails if local documentation trees return.
  *
  * Checks:
@@ -28,8 +28,8 @@ import { fileURLToPath } from "node:url";
 
 const ALLOWED_CONTROLS = new Set([0x09, 0x0a, 0x0d]); // TAB LF CR
 const SITE = "https://cynrath.github.io";
-const DOCS7 = "https://cynrath-agent-context-kit.docs7.io/";
-const BRIDGE_DOCS7 = "https://cynrath-agent-context-kit.docs7.io/guides/spec-kit-bridge";
+const DOCS7 = "https://cynrath-agent-context-kit.docs7.io/agent-context-kit/";
+const BRIDGE_DOCS7 = "https://cynrath-agent-context-kit.docs7.io/agent-context-kit/guides/spec-kit-bridge";
 const LOCAL_DOC_HOSTS = [
   "cynrath.github.io/agent-context-kit",
   "cynrath.github.io/ackit-spec-kit-bridge",
