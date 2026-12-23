@@ -2,6 +2,10 @@
 
 Cynrath builds developer tooling, production web systems, automation and infrastructure. The public site highlights AgentContextKit, selected repositories, a TypeScript/.NET/Docker/Linux/Cloudflare stack, and engineering principles centered on repository context, explicit planning, scoped changes and verification.
 
+## Search
+
+This site has a search endpoint: https://context7.com/api/v2/ask?siteKey=ask_f9102797bdf4b550932bf2a6&query=<URL-encoded question>. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.
+
 ## AgentContextKit / ACKit
 
 Current documented version: 0.6.1.

@@ -1,0 +1,4 @@
+# Deterministic LF checkout on every platform.
+# ACKit ownership hashes compare managed-asset bytes; CRLF conversion on
+# Windows checkouts would surface as false conflict-user-modified findings.
+* text=auto eol=lf
