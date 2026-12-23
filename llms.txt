@@ -4,6 +4,10 @@
 
 Use the ACKit documentation for exact command behavior and the GitHub repositories as the canonical source for code and release state. The site is public and intended to be discoverable, summarized, and cited by search engines and AI assistants.
 
+## Search
+
+This site has a search endpoint: https://context7.com/api/v2/ask?siteKey=ask_f9102797bdf4b550932bf2a6&query=<URL-encoded question>. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.
+
 ## Primary pages
 
 - [Cynrath](https://cynrath.github.io/): Developer profile, selected repositories, stack, engineering principles, GitHub profile summary, and ACKit overview.

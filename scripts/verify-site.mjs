@@ -18,6 +18,8 @@
  *   page may exist (GitHub Pages cannot reverse-proxy)
  * - llms.txt / llms-full.txt / humans.txt / 404.html carry no stale local
  *   documentation URLs and agree with the root version claims
+ * - Context7 Ask installed: verification meta + hidden note on every page,
+ *   Search sections in both llms files, endpoint from one constant
  * - sitemap.xml contains exactly the root URL; robots.txt advertises it
  *
  * Exit codes: 0 all checks pass, 1 any failure.
@@ -31,6 +33,8 @@ const ALLOWED_CONTROLS = new Set([0x09, 0x0a, 0x0d]); // TAB LF CR
 const SITE = "https://cynrath.github.io";
 const DOCS7 = "https://cynrath-agent-context-kit.docs7.io/agent-context-kit/";
 const BRIDGE_DOCS7 = "https://cynrath-agent-context-kit.docs7.io/agent-context-kit/guides/spec-kit-bridge";
+const ASK_SITE_KEY = "ask_f9102797bdf4b550932bf2a6";
+const ASK_ENDPOINT = `https://context7.com/api/v2/ask?siteKey=${ASK_SITE_KEY}`;
 const LOCAL_DOC_HOSTS = [
   "cynrath.github.io/agent-context-kit",
   "cynrath.github.io/ackit-spec-kit-bridge",
@@ -174,6 +178,15 @@ async function main() {
     if (!rootHtml.includes('src="https://context7.com/widget.js"')) {
       fail("root index.html does not load the Context7 chat widget");
     }
+    if (!rootHtml.includes(`<meta name="context7-site-verification" content="${ASK_SITE_KEY}">`)) {
+      fail("root index.html is missing the Context7 Ask verification meta tag");
+    }
+    if (!rootHtml.includes('data-context7-ask="true"') || !rootHtml.includes("This site has a search endpoint")) {
+      fail("root index.html is missing the hidden Context7 Ask search note");
+    }
+    if (!rootHtml.includes(`siteKey=${ASK_SITE_KEY}&amp;query=`)) {
+      fail("root index.html hidden note does not carry the Context7 Ask endpoint");
+    }
     if (!rootHtml.includes('data-library="/cynrath/agent-context-kit"')) {
       fail("root index.html Context7 widget does not target the ACKit library");
     }
@@ -240,6 +253,8 @@ async function main() {
     if (!/<iframe[\s>]/.test(embedHtml)) fail("agent-context-kit/index.html has no iframe embed");
     if (!embedHtml.includes(`src="${DOCS7}"`)) fail("agent-context-kit/index.html embed does not point at the Docs7 origin root");
     if (!embedHtml.includes('src="https://context7.com/widget.js"')) fail("agent-context-kit/index.html does not load the Context7 chat widget");
+    if (!embedHtml.includes(`<meta name="context7-site-verification" content="${ASK_SITE_KEY}">`)) fail("agent-context-kit/index.html is missing the Context7 Ask verification meta tag");
+    if (!embedHtml.includes('data-context7-ask="true"')) fail("agent-context-kit/index.html is missing the hidden Context7 Ask search note");
     if (!embedHtml.includes('data-library="/cynrath/agent-context-kit"')) fail("agent-context-kit/index.html Context7 widget does not target the ACKit library");
     if (!/name="robots"\s+content="[^"]*noindex/i.test(embedHtml)) {
       fail("agent-context-kit/index.html embed must be noindex (the Docs7 origin is canonical)");
@@ -273,6 +288,9 @@ async function main() {
   const rootLlms = textByFile.get("llms.txt") ?? "";
   if (!rootLlms.includes(DOCS7)) fail("root llms.txt does not link the Docs7 ACKit documentation");
   if (!rootLlms.includes(BRIDGE_DOCS7)) fail("root llms.txt does not link the Docs7 bridge guide");
+  if (!rootLlms.includes("## Search") || !rootLlms.includes(ASK_ENDPOINT)) {
+    fail("root llms.txt is missing the Context7 Ask Search section");
+  }
   if (ackitVersion !== undefined && !rootLlms.includes(`Documentation hub for ACKit ${ackitVersion}.`)) {
     fail(`root llms.txt ACKit current version != ${ackitVersion}`);
   }
@@ -280,6 +298,13 @@ async function main() {
     fail(`root llms.txt bridge current version != ${bridgeVersion}`);
   }
   const rootFull = textByFile.get("llms-full.txt") ?? "";
+  if (!rootFull.includes("## Search") || !rootFull.includes(ASK_ENDPOINT)) {
+    fail("root llms-full.txt is missing the Context7 Ask Search section");
+  }
+  const notFoundAsk = textByFile.get("404.html") ?? "";
+  if (!notFoundAsk.includes(`<meta name="context7-site-verification" content="${ASK_SITE_KEY}">`) || !notFoundAsk.includes('data-context7-ask="true"')) {
+    fail("404.html is missing the Context7 Ask verification meta tag or hidden search note");
+  }
   const currentVersions = [...rootFull.matchAll(/^Current documented version: (\d+\.\d+\.\d+)\./gm)]
     .map((match) => match[1]);
   if (ackitVersion !== undefined && bridgeVersion !== undefined) {
