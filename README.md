@@ -58,7 +58,7 @@ GitHub Pages serves the site from the repository's configured source.
 
 No product documentation is published from this repository anymore. ACKit
 documentation is canonical on Docs7
-(https://cynrath-agent-context-kit.docs7.io/, including the Spec Kit Bridge
+(https://cynrath-agent-context-kit.docs7.io/agent-context-kit/, including the Spec Kit Bridge
 guide); source and releases live in the product repositories. This
 repository is only the landing page plus `scripts/verify-site.mjs`, which
 guards link, version and sitemap integrity for the pages that remain. The

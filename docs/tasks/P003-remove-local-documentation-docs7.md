@@ -23,3 +23,4 @@ Remove all locally published product documentation from this repository. The sit
 - `ackit doctor` — all checks passed.
 - Tracked-tree grep: no local documentation hrefs remain; the stale host strings appear only as guard constants in `scripts/verify-site.mjs`.
 - Follow-up: Context7 chat widget added to the root landing page (library `/cynrath/agent-context-kit`, site violet accent). An iframe embed of Docs7 was considered and rejected: Docs7 already ships Ask AI, and iframe deep-link/refresh behavior is worse than the external Docs7 links.
+- Follow-up: enabling the Docs7 path-based custom domain (`/agent-context-kit`) rebased the Docs7 site under that prefix on its origin host; all site Docs7 links were updated to the prefixed URLs. GitHub Pages cannot reverse-proxy the path prefix (static hosting only), so external links remain the mechanism.
