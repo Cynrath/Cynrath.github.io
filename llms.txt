@@ -18,7 +18,7 @@ This site has a search endpoint: https://context7.com/api/v2/ask?siteKey=ask_f91
 - [ACKit Readiness](https://cynrath-agent-context-kit.docs7.io/agent-context-kit/guides/feature-index): Explainable readiness scoring and gates.
 - [ACKit Instruction Graph](https://cynrath-agent-context-kit.docs7.io/agent-context-kit/concepts/instruction-graph): Provider-aware instruction resolution and provenance.
 - [ACKit Security](https://cynrath-agent-context-kit.docs7.io/agent-context-kit/security/SECURITY_MODEL): Offline-first behavior, redaction and threat-model summary.
-- [ACKit Spec Kit Bridge Documentation](https://cynrath-agent-context-kit.docs7.io/agent-context-kit/guides/spec-kit-bridge): Community bridge 0.1.2 docs — Spec Kit intent into ACKit verification trust (lifecycle, freshness, gates, handoffs). Not an official GitHub integration.
+- [ACKit Spec Kit Bridge Documentation](https://cynrath-agent-context-kit.docs7.io/agent-context-kit/guides/spec-kit-bridge): Community bridge 0.1.3 docs — Spec Kit intent into ACKit verification trust (lifecycle, freshness, gates, handoffs). Not an official GitHub integration.
 
 - [Bridge repository](https://github.com/Cynrath/ackit-spec-kit-bridge): Canonical bridge source, issues and releases.
 - [Bridge npm](https://www.npmjs.com/package/@cynrath/ackit-spec-kit-bridge): Published bridge package.
