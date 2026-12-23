@@ -39,6 +39,9 @@ source for agent instructions in this repository; `CLAUDE.md`, `GEMINI.md` and
   return 404.
 - The root page and the embed page load the Context7 chat widget
   (`https://context7.com/widget.js`, library `/cynrath/agent-context-kit`).
+- Hero badges (shields.io) show live npm versions and GitHub stars; the
+  install pins, JSON-LD and llms version claims remain manual and are
+  guarded for internal consistency by `scripts/verify-site.mjs`.
 - Context7 Ask is installed site-wide: verification meta + hidden search
   note on every page (index, embed, 404) and `## Search` sections in both
   llms files; the endpoint lives in one constant in
