@@ -31,7 +31,9 @@ source for agent instructions in this repository; `CLAUDE.md`, `GEMINI.md` and
 - Sole exception: `agent-context-kit/index.html` is a single
   full-viewport iframe embed of the Docs7 origin root; Docs7's in-frame
   sidebar handles navigation (the address bar stays on
-  /agent-context-kit/). GitHub Pages is static-only and cannot
+  /agent-context-kit/). Deep links use `?page=<docs7-route>` on the embed
+  URL (initial-load routing only; cross-origin frames cannot sync the
+  outer URL during in-frame navigation). GitHub Pages is static-only and cannot
   reverse-proxy a path prefix; do not attempt proxy/rewrite
   configuration for this domain. Other `/agent-context-kit/*` subpaths
   return 404.

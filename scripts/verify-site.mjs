@@ -169,6 +169,7 @@ async function main() {
     fail("root index.html is missing");
   } else {
     if (!rootHtml.includes('href="/agent-context-kit/"')) fail("root index.html does not link the /agent-context-kit/ embed page");
+    if (!rootHtml.includes('href="/agent-context-kit/?page=reference/cli"')) fail("root index.html docs cards do not use ?page= embed deep links");
     if (rootHtml.includes('href="https://cynrath-agent-context-kit.docs7.io')) fail("root index.html links externally to Docs7; docs navigation must stay on cynrath.github.io via embed pages");
     if (!rootHtml.includes(`"url":"${EMBED_ROOT}"`)) fail("root JSON-LD AgentContextKit url is not the /agent-context-kit/ embed page");
     if (!rootHtml.includes('"url":"https://cynrath-agent-context-kit.docs7.io/guides/spec-kit-bridge"')) fail("root JSON-LD bridge url is not the Docs7 bridge guide");
@@ -264,6 +265,10 @@ async function main() {
     const embedHtml = await fsp.readFile(page, "utf8");
     if (!/<iframe[\s>]/.test(embedHtml)) fail(`${label} has no iframe embed`);
     if (!embedHtml.includes(`src="${originUrl}"`)) fail(`${label} embed does not point at ${originUrl}`);
+    if (!embedHtml.includes("URLSearchParams")) fail(`${label} does not route ?page= deep links`);
+    for (const route of ["guides/getting-started", "guides/agent-integration", "guides/spec-kit-bridge", "reference/cli", "reference/drift", "concepts/workflows", "concepts/evidence-verification"]) {
+      if (!embedHtml.includes(`https://cynrath-agent-context-kit.docs7.io/${route}`)) fail(`${label} ?page= routing misses route ${route}`);
+    }
     if (!embedHtml.includes(`<link rel="canonical" href="${originUrl}">`)) fail(`${label} does not canonicalize to the Docs7 origin`);
     if (!embedHtml.includes('src="https://context7.com/widget.js"')) fail(`${label} does not load the Context7 chat widget`);
     if (!embedHtml.includes(`<meta name="context7-site-verification" content="${ASK_SITE_KEY}">`)) fail(`${label} is missing the Context7 Ask verification meta tag`);
