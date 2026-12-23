@@ -57,3 +57,5 @@ Focused commit revert.
 ## Completion notes
 
 Local evidence before PR: user clarified the sections should have stayed (features, documentation, selected repositories, engineering principles, GitHub profile). Restored all of them byte-for-byte from 9735bdc; kept only the navbar revert from the TASK-0014/0015 era. TASK-0014 and TASK-0015 records annotated as superseded by this restore.
+
+Correction (TASK-0017): at the user's direction the ACKit feature grid and docs-hub card layout were removed again (sections themselves kept: ACKit head+install, docs head+actions).

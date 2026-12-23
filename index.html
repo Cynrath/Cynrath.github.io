@@ -34,17 +34,6 @@
     <link rel="stylesheet" href="/assets/css/site-4.css">
     <link rel="stylesheet" href="/assets/css/site-5.css">
     <style>
-        .feature:nth-child(4n+2) {
-            --accent: var(--violet)
-        }
-
-        .feature:nth-child(4n+3) {
-            --accent: var(--green)
-        }
-
-        .feature:nth-child(4n) {
-            --accent: var(--coral)
-        }
 
         .badge-row {
             display: flex;
@@ -215,111 +204,7 @@
                     <div class="install reveal">
                         <span>Install</span><code>npm install -g @cynrath/agent-context-kit@0.6.1</code></div>
                 </div>
-                <div class="feature-grid">
-                    <article class="feature reveal"><span class="feature-no">01</span>
-                        <h3>Agent Readiness</h3>
-                        <p>Explainable 0–100 scoring across repository readiness categories with strict, baseline and
-                            compare modes.</p><code>ackit readiness</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">02</span>
-                        <h3>Instruction Graph v2</h3>
-                        <p>Resolve Codex, Claude, Gemini, Copilot and shared instructions with scope, precedence,
-                            provenance and conflict analysis.</p><code>ackit instructions --explain</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">03</span>
-                        <h3>Provider Profiles</h3>
-                        <p>Deterministic provider-aware behavior for Codex, Claude, Copilot, Gemini or generic
-                            workflows; CLI, SDK, MCP, Action and VS Code share one status snapshot.</p>
-                        <code>ackit pack --profile codex</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">04</span>
-                        <h3>Context Packs</h3>
-                        <p>Build deterministic, token-budgeted repository context with weighted ranking and per-file
-                            manifest reasons.</p><code>ackit pack --max-tokens 50000</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">05</span>
-                        <h3>Skills Interop</h3>
-                        <p>Validate, install and export portable skills across supported provider layouts without
-                            replacing the repository workflow.</p><code>ackit skills export --provider claude</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">06</span>
-                        <h3>Managed Asset Sync</h3>
-                        <p>Preview, check and reconcile ACKit-owned AGENTS blocks, provider shims and builtin skills
-                            without overwriting user-owned content.</p><code>ackit sync --dry-run</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">07</span>
-                        <h3>Rule + Policy Packs</h3>
-                        <p>Apply machine-checkable presence, pattern, config, dependency and instruction rules with
-                            composition and scoped overrides.</p><code>ackit policy check</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">08</span>
-                        <h3>Optimize v2</h3>
-                        <p>Detect instruction waste, duplicates and conflicts with evidence, confidence, token estimates
-                            and dry-run fixes.</p><code>ackit optimize --explain</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">09</span>
-                        <h3>Security Scanning</h3>
-                        <p>Scan secrets, keys, connection strings, entropy, CI pinning and hygiene findings with
-                            redacted evidence and SARIF; link-aware containment hardens outputs.</p>
-                        <code>ackit scan --ci</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">10</span>
-                        <h3>Task System</h3>
-                        <p>Keep a single active task, explicit task states, artifact references, completion gates and
-                            doctor checks.</p><code>ackit task</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">11</span>
-                        <h3>Workflows + Intent</h3>
-                        <p>Run quick, standard or high-risk stage lifecycles backed by committed intent, plans and
-                            config-driven completion gates.</p><code>ackit workflow show</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">12</span>
-                        <h3>Evidence + State-Bound Verification</h3>
-                        <p>Link criteria to typed evidence, verify against state-bound bundles and persist independent
-                            bound verdicts with replay and staleness refusal.</p>
-                        <code>ackit verification record --bundle</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">13</span>
-                        <h3>Portable Handoff + Canonical Status</h3>
-                        <p>Resume anywhere with verification-bound handoff packs and the read-only status snapshot:
-                            blockers, freshness and next actions.</p><code>ackit checkpoint import</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">14</span>
-                        <h3>Drift + Policy v2</h3>
-                        <p>Detect deterministic workflow drift and enforce risk-tiered autonomy, review policy and
-                            declarative lifecycle gates.</p><code>ackit drift check --ci</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">15</span>
-                        <h3>Roles + Journal</h3>
-                        <p>Use portable role contracts and a sanitized append-only local execution journal without
-                            capturing hidden reasoning or conversations.</p><code>ackit role list</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">16</span>
-                        <h3>Watch + Dashboard</h3>
-                        <p>Watch repository changes and inspect local readiness, findings and workflow state through a
-                            localhost-only dashboard.</p><code>ackit dashboard</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">17</span>
-                        <h3>Diagnostics + Benchmarks</h3>
-                        <p>Produce deterministic diagnostic bundles and measure scan, pack, graph, cache and memory
-                            performance against fixtures.</p><code>ackit diagnostics bundle</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">18</span>
-                        <h3>SDK + MCP</h3>
-                        <p>Embed ACKit through its typed SDK or use local MCP. The direct profile is read-only. The opt-in managed profile uses the Desktop approval broker.
-                        </p><code>ackit mcp serve</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">19</span>
-                        <h3>VS Code + GitHub Action</h3>
-                        <p>Bring ACKit checks into editor Problems, the status-integrated Tasks view and CI with the VS
-                            Code extension and GitHub Action.</p><code>Cynrath.ackit-vscode</code>
-                    </article>
-                    <article class="feature reveal"><span class="feature-no">20</span>
-                        <h3>Trust Flow Demo</h3>
-                        <p>Follow the reproducible offline arc from evidence to bound independent verification, status
-                            and second-process resume — no API key.</p><code>ackit status</code>
-                    </article>
-                </div>
+                
             </div>
         </section>
         <section class="section ecosystem" id="ecosystem">
@@ -353,50 +238,7 @@
                             documentation</a><a class="button" href="/agent-context-kit/?page=guides/getting-started">Getting
                             started</a></div>
                 </div>
-                <div class="docs-layout"><a class="docs-primary reveal" href="/agent-context-kit/">
-                        <div class="docs-label">AgentContextKit / documentation</div>
-                        <div>
-                            <h3>Start with the repository, not a prompt.</h3>
-                            <p>ACKit documents how readiness, instructions, context packs, managed sync, workflows,
-                                evidence, verification, checkpoints, drift, policy, MCP and editor tooling fit together.
-                            </p>
-                            <div class="docs-command">npm install --global @cynrath/agent-context-kit@0.6.1</div>
-                        </div>
-                    </a>
-                    <div class="docs-links"><a class="docs-link reveal"
-                            href="/agent-context-kit/?page=guides/getting-started"><span>01</span>
-                            <h4>Getting Started</h4>
-                            <p>Install, initialize, sync managed assets and run the first repository checks.</p>
-                            <div class="path">/agent-context-kit/?page=guides/getting-started</div>
-                        </a><a class="docs-link reveal" href="/agent-context-kit/?page=reference/cli"><span>02</span>
-                            <h4>CLI Reference</h4>
-                            <p>Commands, options, exit codes and automation-friendly output for the current release.</p>
-                            <div class="path">/agent-context-kit/?page=reference/cli</div>
-                        </a><a class="docs-link reveal" href="/agent-context-kit/?page=guides/agent-integration"><span>03</span>
-                            <h4>Managed Sync</h4>
-                            <p>Preview, check and reconcile ACKit-owned instructions, provider shims and builtin skills.
-                            </p>
-                            <div class="path">/agent-context-kit/?page=guides/agent-integration</div>
-                        </a><a class="docs-link reveal" href="/agent-context-kit/?page=concepts/workflows"><span>04</span>
-                            <h4>Workflows</h4>
-                            <p>Profiles, stages, artifact gates, verification loops and config-driven completion
-                                behavior.</p>
-                            <div class="path">/agent-context-kit/?page=concepts/workflows</div>
-                        </a><a class="docs-link reveal" href="/agent-context-kit/?page=concepts/evidence-verification"><span>05</span>
-                            <h4>Verification</h4>
-                            <p>Evidence contracts, verification bundles, verdicts and completion-gate enforcement.</p>
-                            <div class="path">/agent-context-kit/?page=concepts/evidence-verification</div>
-                        </a><a class="docs-link reveal" href="/agent-context-kit/?page=reference/drift"><span>06</span>
-                            <h4>Drift Detection</h4>
-                            <p>Deterministic drift findings, CI behavior and workflow-aware repository checks.</p>
-                            <div class="path">/agent-context-kit/?page=reference/drift</div>
-                        </a><a class="docs-link reveal" href="/agent-context-kit/?page=guides/spec-kit-bridge"><span>07</span>
-                            <h4>Bridge Docs</h4>
-                            <p>Spec Kit intent into ACKit verification trust: lifecycle, freshness, gates and handoffs.
-                            </p>
-                            <div class="path">/agent-context-kit/?page=guides/spec-kit-bridge</div>
-                        </a></div>
-                </div>
+                
             </div>
         </section>
         <section class="principles" id="principles">

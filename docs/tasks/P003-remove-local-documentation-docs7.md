@@ -28,3 +28,4 @@ Remove all locally published product documentation from this repository. The sit
 - Follow-up: embed deep links via `?page=<route>` initial-load routing (TASK-0006); live outer-URL sync during in-frame navigation is impossible cross-origin.
 - Follow-up: homepage Docs7 links stay same-domain via the single `/agent-context-kit/` iframe embed (deep embed pages were removed as unnecessary in TASK-0005; Docs7 sidebar navigation works inside the frame and the address bar stays on /agent-context-kit/).
 - Follow-up: Context7 Ask installed (verification meta + hidden search note on index/embed/404, Search sections in llms files; tracked as TASK-0003). The Link response header step is not possible on GitHub Pages.
+- Follow-up: ACKit section trimmed to head+install and docs section to head+actions (TASK-0017); embed ?page= routing stays for direct URLs.
