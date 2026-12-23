@@ -64,3 +64,7 @@ None. There is no authentication, authorization, or role system.
 
 ## Rollback
 Remove the files added for this task or revert the eventual commit that contains them.
+
+## Update (Docs7 move, see P003 and AGENTS.md)
+- The landing page no longer hosts product documentation locally. ACKit/bridge docs are canonical on Docs7, `/agent-context-kit/` is a single iframe embed page, and the root page loads the Context7 chat widget.
+- Changes land via PR with `docs-integrity` green; feature branches are deleted after merging.
