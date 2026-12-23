@@ -60,3 +60,5 @@ Focused commit revert.
 Local evidence before PR: tail override block in site-5.css strips card boxes/glows and adds .topbar.scrolled state; scroll toggle appended to cynrath-main.js; badge row enlarged to 28px with d18m download badges for both packages; verify-site guards the new badges and the scrolled toggle.
 
 Correction (TASK-0013): the de-cardify overrides were reverted at the user's request — card sections and their original boxed card styling are restored exactly as before TASK-0012. The navbar scroll state, enlarged badges and download badges from TASK-0012 stay.
+
+Correction (TASK-0014): the navbar scroll state was also reverted (CSS block and JS toggle removed, .topbar back to its original static gradient bar), and the 20 feature article cards were deleted from the homepage to simplify it (their CSS rules cleaned up too). Badges and download badges stay.

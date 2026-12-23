@@ -169,7 +169,6 @@ async function main() {
     fail("root index.html is missing");
   } else {
     if (!rootHtml.includes('href="/agent-context-kit/"')) fail("root index.html does not link the /agent-context-kit/ embed page");
-    if (!rootHtml.includes('href="/agent-context-kit/?page=reference/cli"')) fail("root index.html docs cards do not use ?page= embed deep links");
     if (rootHtml.includes('href="https://cynrath-agent-context-kit.docs7.io')) fail("root index.html links externally to Docs7; docs navigation must stay on cynrath.github.io via embed pages");
     if (!rootHtml.includes(`"url":"${EMBED_ROOT}"`)) fail("root JSON-LD AgentContextKit url is not the /agent-context-kit/ embed page");
     if (!rootHtml.includes('"url":"https://cynrath-agent-context-kit.docs7.io/guides/spec-kit-bridge"')) fail("root JSON-LD bridge url is not the Docs7 bridge guide");
@@ -205,10 +204,6 @@ async function main() {
     }
     if (!rootHtml.includes('src="https://img.shields.io/npm/d18m/@cynrath/ackit-spec-kit-bridge')) {
       fail("root index.html does not show the bridge downloads badge");
-    }
-    const mainJs = await fsp.readFile(path.join(siteRoot, "assets", "js", "cynrath-main.js"), "utf8").catch(() => "");
-    if (!mainJs.includes("classList.toggle('scrolled'")) {
-      fail("assets/js/cynrath-main.js does not toggle the navbar scrolled state");
     }
     for (const stale of LOCAL_DOC_HOSTS) {
       if (rootHtml.includes(stale) || rootHtml.includes(`href="/${stale.split("/")[1]}/`)) {
