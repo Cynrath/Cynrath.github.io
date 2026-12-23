@@ -1,0 +1,24 @@
+# P003 — Remove local documentation trees; Docs7 canonical
+
+## Goal
+Remove all locally published product documentation from this repository. The site is a landing page only; canonical ACKit and bridge documentation live on Docs7 (https://cynrath-agent-context-kit.docs7.io/) and in the product repositories. No redirect stubs or other legacy leftovers.
+
+## Scope
+- Delete the `agent-context-kit/` and `ackit-spec-kit-bridge/` trees, including shared theme assets.
+- Delete `scripts/sync-ackit-docs.mjs` and `scripts/sync-ackit-spec-kit-bridge-docs.mjs`.
+- Point homepage, `llms.txt`/`llms-full.txt`, `humans.txt` and `404.html` documentation links at Docs7 (ACKit root, guides/reference/concepts pages, and the bridge guide).
+- Reduce `sitemap.xml` to the root URL; slim `scripts/verify-site.mjs` to landing-page integrity plus absence-of-local-docs guards.
+- Old `/agent-context-kit/*` and `/ackit-spec-kit-bridge/*` URLs will return 404 (accepted; no redirects).
+- Supersedes the sitemap-coverage part of P002.
+
+## Acceptance criteria and verification
+- No documentation trees or generator scripts remain in the tracked tree.
+- Root page links Docs7 for ACKit and the bridge guide; no local documentation links anywhere in published surfaces.
+- `node scripts/verify-site.mjs` and `git diff --check` pass.
+- `ackit doctor` passes.
+
+## Evidence
+- `node scripts/verify-site.mjs` — PASS (exit 0): "landing page only; ACKit + bridge docs canonical on Docs7, no local documentation trees".
+- `git diff --check` — exit 0.
+- `ackit doctor` — all checks passed.
+- Tracked-tree grep: no local documentation hrefs remain; the stale host strings appear only as guard constants in `scripts/verify-site.mjs`.

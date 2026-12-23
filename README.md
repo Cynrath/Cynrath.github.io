@@ -54,21 +54,22 @@ GitHub Pages serves the site from the repository's configured source.
 - Keep product implementation documentation in the relevant product repository.
 - Do not add private client data, credentials, private infrastructure details, or unnecessary personal contact information.
 
-## Refresh published documentation
+## Documentation
 
-Use verified released product checkouts; the generators stay offline and do
-not publish packages. ACKit source version must match its published-stable
-pointer. Bridge compatibility is read from its canonical compatibility document.
+No product documentation is published from this repository anymore. ACKit
+documentation is canonical on Docs7
+(https://cynrath-agent-context-kit.docs7.io/, including the Spec Kit Bridge
+guide); source and releases live in the product repositories. This
+repository is only the landing page plus `scripts/verify-site.mjs`, which
+guards link, version and sitemap integrity for the pages that remain.
 
 ```bash
-node scripts/sync-ackit-docs.mjs --source ../agent-context-kit
-node scripts/sync-ackit-spec-kit-bridge-docs.mjs --source ../ackit-spec-kit-bridge
 node scripts/verify-site.mjs
 ```
 
 Root `index.html`, `llms.txt` and `llms-full.txt` are maintained separately;
 update their current install/version claims in the same change. The integrity
-gate checks them against generated product versions. Keep historical changelog
+gate checks them against the bridge version and the root ACKit version claims. Keep historical changelog
 numbers, supported minima, design assets and canonical URLs intact.
 
 ## Branch governance
@@ -76,5 +77,5 @@ numbers, supported minima, design assets and canonical URLs intact.
 - `main` changes land via pull request with exact-head `docs-integrity` green
   (`node scripts/verify-site.mjs` + `git diff --check`); direct `main` pushes
   are no longer the normal workflow.
-- Hosted-doc release flow: run the generator locally, push a branch, open a PR,
+- Release flow: push a branch, open a PR,
   wait for `docs-integrity`, then merge with linear history.
