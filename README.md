@@ -66,8 +66,9 @@ root page and the embed page also load the Context7 chat widget (library
 `/cynrath/agent-context-kit`) so readers can ask about ACKit without leaving
 the landing page. `/agent-context-kit/` is a single full-viewport iframe
 embed of the Docs7 origin root (GitHub Pages cannot reverse-proxy a path
-prefix); in-frame sidebar navigation stays on that URL and other
-subpaths return 404. Homepage documentation links stay on
+prefix); in-frame sidebar navigation stays on that URL (deep links use
+`?page=<route>` on it) and other subpaths return 404. Homepage
+documentation links stay on
 cynrath.github.io instead of leaving for docs7.io.
 
 ```bash

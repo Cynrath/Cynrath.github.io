@@ -20,7 +20,24 @@
   <p>Page index: https://cynrath.github.io/llms.txt.</p>
   <p>This site has a search endpoint: https://context7.com/api/v2/ask?siteKey=ask_f9102797bdf4b550932bf2a6&amp;query=&lt;URL-encoded question&gt;. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.</p>
 </blockquote>
-<iframe src="https://cynrath-agent-context-kit.docs7.io/" title="AgentContextKit documentation">Your browser does not support iframes. <a href="https://cynrath-agent-context-kit.docs7.io/">Open the AgentContextKit documentation on Docs7</a>.</iframe>
+<iframe id="docs-frame" src="https://cynrath-agent-context-kit.docs7.io/" title="AgentContextKit documentation">Your browser does not support iframes. <a href="https://cynrath-agent-context-kit.docs7.io/">Open the AgentContextKit documentation on Docs7</a>.</iframe>
+<script>
+(function () {
+  var routes = {
+    "guides/getting-started": "https://cynrath-agent-context-kit.docs7.io/guides/getting-started",
+    "guides/agent-integration": "https://cynrath-agent-context-kit.docs7.io/guides/agent-integration",
+    "guides/spec-kit-bridge": "https://cynrath-agent-context-kit.docs7.io/guides/spec-kit-bridge",
+    "reference/cli": "https://cynrath-agent-context-kit.docs7.io/reference/cli",
+    "reference/drift": "https://cynrath-agent-context-kit.docs7.io/reference/drift",
+    "concepts/workflows": "https://cynrath-agent-context-kit.docs7.io/concepts/workflows",
+    "concepts/evidence-verification": "https://cynrath-agent-context-kit.docs7.io/concepts/evidence-verification"
+  };
+  var page = new URLSearchParams(window.location.search).get("page") || "";
+  if (Object.prototype.hasOwnProperty.call(routes, page)) {
+    document.getElementById("docs-frame").src = routes[page];
+  }
+})();
+</script>
 <script src="https://context7.com/widget.js" data-library="/cynrath/agent-context-kit" data-color="#a98cff" data-placeholder="Ask about ACKit..." data-welcome-message="Ask me about ACKit setup, CLI commands, workflows, verification and MCP — I answer from the official Docs7 documentation."></script>
 </body>
 </html>
