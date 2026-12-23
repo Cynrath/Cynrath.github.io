@@ -7,7 +7,7 @@ Repository contract for agents working in `Cynrath.github.io`.
 - Static landing page only: plain HTML/CSS/JS, no build step, served by GitHub Pages from `main`.
 - No product documentation is published from this repository. ACKit and bridge documentation is canonical on Docs7 at `https://cynrath-agent-context-kit.docs7.io/agent-context-kit/` (bridge guide: `/guides/spec-kit-bridge` under that prefix). Do not recreate local documentation trees or docs generator scripts.
 - Sole exception: `agent-context-kit/index.html` is a single full-viewport iframe embed of the Docs7 origin. GitHub Pages is static-only and cannot reverse-proxy a path prefix; do not attempt proxy/rewrite configuration for this domain. Embed subpaths return 404.
-- The root page loads the Context7 chat widget (`https://context7.com/widget.js`, library `/cynrath/agent-context-kit`).
+- The root page and the embed page load the Context7 chat widget (`https://context7.com/widget.js`, library `/cynrath/agent-context-kit`).
 
 ## Change flow
 

@@ -239,6 +239,8 @@ async function main() {
   } else {
     if (!/<iframe[\s>]/.test(embedHtml)) fail("agent-context-kit/index.html has no iframe embed");
     if (!embedHtml.includes(`src="${DOCS7}"`)) fail("agent-context-kit/index.html embed does not point at the Docs7 origin root");
+    if (!embedHtml.includes('src="https://context7.com/widget.js"')) fail("agent-context-kit/index.html does not load the Context7 chat widget");
+    if (!embedHtml.includes('data-library="/cynrath/agent-context-kit"')) fail("agent-context-kit/index.html Context7 widget does not target the ACKit library");
     if (!/name="robots"\s+content="[^"]*noindex/i.test(embedHtml)) {
       fail("agent-context-kit/index.html embed must be noindex (the Docs7 origin is canonical)");
     }
