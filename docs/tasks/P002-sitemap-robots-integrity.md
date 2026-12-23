@@ -30,3 +30,4 @@ Keep sitemap.xml and robots.txt consistent with published GitHub Pages URLs and 
 - After deployment, confirm `https://cynrath.github.io/sitemap.xml` returns HTTP 200 with XML, then resubmit `sitemap.xml` to Google Search Console and verify the report updates.
 - Google guidance: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
 - Google troubleshooting: https://support.google.com/webmasters/answer/7451001
+- Update (Docs7 move): all local documentation trees were removed from this site, so the sitemap now covers the root page only. See P003.
