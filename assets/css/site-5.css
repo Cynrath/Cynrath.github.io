@@ -14,3 +14,4 @@ h1,h2,h3,.card-title,.principle-title{text-wrap:balance}
 p{text-wrap:pretty}
 .stat b,.gh-stat b{font-size:var(--text-ui)}
 .eyebrow{font-size:var(--text-sm)}
+.ackit-head{align-items:center}
