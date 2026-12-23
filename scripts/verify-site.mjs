@@ -191,6 +191,15 @@ async function main() {
     if (!rootHtml.includes('data-library="/cynrath/agent-context-kit"')) {
       fail("root index.html Context7 widget does not target the ACKit library");
     }
+    if (!rootHtml.includes('src="https://img.shields.io/npm/v/@cynrath/agent-context-kit')) {
+      fail("root index.html does not show the auto-updating ACKit npm badge");
+    }
+    if (!rootHtml.includes('src="https://img.shields.io/npm/v/@cynrath/ackit-spec-kit-bridge')) {
+      fail("root index.html does not show the auto-updating bridge npm badge");
+    }
+    if (!rootHtml.includes('src="https://img.shields.io/github/stars/Cynrath/agent-context-kit')) {
+      fail("root index.html does not show the auto-updating GitHub stars badge");
+    }
     for (const stale of LOCAL_DOC_HOSTS) {
       if (rootHtml.includes(stale) || rootHtml.includes(`href="/${stale.split("/")[1]}/`)) {
         fail(`root index.html still references local documentation under ${stale}`);
